@@ -53,7 +53,7 @@ data class Mensaje(val texto: String): NavKey
 //Crear PantallaInicio y su preview
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PantallaInicio() {
+private fun PantallaInicio(onVerTexto: (String) -> Unit) {
 
     var mensaje by rememberSaveable { mutableStateOf("") }
 
@@ -82,7 +82,7 @@ private fun PantallaInicio() {
                     singleLine = true
                 )
 
-                Button(onClick = {}) {
+                Button(onClick = {onVerTexto(mensaje)}) {
                     Text("Ver mi texto")
                 }
             }
@@ -93,14 +93,18 @@ private fun PantallaInicio() {
 @Preview(showSystemUi = true)
 @Composable
 private fun PantallaInicioPreview() {
-    PantallaInicio()
+    PantallaInicio(onVerTexto = {})
 
 }
 
 //Crear PantallaMensaje y su preview
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PantallaMensaje() {
+private fun PantallaMensaje(
+    mensaje: String,
+    onVolver: () -> Unit,
+    onAcerca: () -> Unit
+) {
     UT2_PY_Clase_MTheme {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -118,13 +122,13 @@ private fun PantallaMensaje() {
                 modifier = Modifier.padding(innerPadding).padding(16.dp).fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text("Has escrito...")
+                Text("Has escrito $mensaje")
 
-                Button(onClick = {}) {
+                Button(onClick = onVolver) {
                     Text("Volver")
                 }
                 
-                Button(onClick = {}) {
+                Button(onClick = onAcerca) {
                     Text("Acerca de...")
                 }
             }
@@ -135,7 +139,7 @@ private fun PantallaMensaje() {
 @Preview(showSystemUi = true)
 @Composable
 private fun PantallaMensajePreview() {
-    PantallaMensaje()
+    PantallaMensaje("Mi mensaje", onAcerca = {}, onVolver = {})
 }
 
 //Crear PantallaAcerca y su preview
